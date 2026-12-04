@@ -132,7 +132,7 @@ jobs:
         if: ${{ env.VERSION != 'master' }}
         uses: actions/checkout@v7
         with:
-          repository: rustdesk/rustdesk
+          repository: AA1AAAOQ/rustdesk
           ref: refs/tags/${{ env.VERSION }}
           submodules: recursive
 
@@ -140,7 +140,7 @@ jobs:
         if: ${{ env.VERSION == 'master' }}
         uses: actions/checkout@v7
         with:
-          repository: rustdesk/rustdesk
+          repository: AA1AAAOQ/rustdesk
           submodules: recursive
 
       - name: Set custom app version
@@ -860,7 +860,7 @@ jobs:
         if: ${{ env.VERSION != 'master' }}
         uses: actions/checkout@v7
         with:
-          repository: rustdesk/rustdesk
+          repository: AA1AAAOQ/rustdesk
           ref: refs/tags/${{ env.VERSION }}
           submodules: recursive
 
@@ -868,7 +868,7 @@ jobs:
         if: ${{ env.VERSION == 'master' }}
         uses: actions/checkout@v7
         with:
-          repository: rustdesk/rustdesk
+          repository: AA1AAAOQ/rustdesk
           submodules: recursive
 
       - name: Set custom app version
@@ -1434,7 +1434,7 @@ jobs:
         if: ${{ env.VERSION != 'master' }}
         uses: actions/checkout@v7
         with:
-          repository: rustdesk/rustdesk
+          repository: AA1AAAOQ/rustdesk
           ref: refs/tags/${{ env.VERSION }}
           submodules: recursive
 
@@ -1442,7 +1442,7 @@ jobs:
         if: ${{ env.VERSION == 'master' }}
         uses: actions/checkout@v7
         with:
-          repository: rustdesk/rustdesk
+          repository: AA1AAAOQ/rustdesk
           submodules: recursive
 
       - name: Set custom app version
@@ -1606,7 +1606,7 @@ jobs:
         if: ${{ env.VERSION != 'master' }}
         uses: actions/checkout@v7
         with:
-          repository: rustdesk/rustdesk
+          repository: AA1AAAOQ/rustdesk
           ref: refs/tags/${{ env.VERSION }}
           submodules: recursive
 
@@ -1614,7 +1614,7 @@ jobs:
         if: ${{ env.VERSION == 'master' }}
         uses: actions/checkout@v7
         with:
-          repository: rustdesk/rustdesk
+          repository: AA1AAAOQ/rustdesk
           submodules: recursive
 
       - name: Set custom app version
