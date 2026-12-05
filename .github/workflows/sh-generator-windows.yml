@@ -624,7 +624,16 @@ jobs:
           $msiVersion = ''
           if ($env:APP_VERSION -match '^(\d+)\.(\d+)\.(\d+)') {
             $msiVersion = "$($Matches[1]).$($Matches[2]).$($Matches[3])"
+          } elseif ($env:VERSION -match '^(\d+)\.(\d+)\.(\d+)') {
+            $msiVersion = "$($Matches[1]).$($Matches[2]).$($Matches[3])"
+          } else {
+            # Nightly builds set VERSION=master, and MSBuild inherits env vars as
+            # properties, so NuGet restore rejects the non-numeric Version. Use the
+            # numeric base from Cargo.toml and override VERSION for this step.
+            $cargoVersion = (Select-String -Path ./Cargo.toml -Pattern '^version = "([0-9]+\.[0-9]+\.[0-9]+)').Matches[0].Groups[1].Value
+            if ($cargoVersion) { $msiVersion = $cargoVersion }
           }
+          if ($msiVersion) { $env:VERSION = $msiVersion }
           $myappname = "${{ env.appname }}" -replace '\s','_'
           cp "rustdesk/${{ env.appname }}.exe" "rustdesk/${myappname}.exe" -ErrorAction SilentlyContinue
           pushd ./res/msi
